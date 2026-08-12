@@ -15,3 +15,11 @@ provider "aws" {
 resource "aws_s3_bucket" "frontend" {
     bucket = "desafio-01"
 }
+
+resource "aws_s3_bucket_website_configuration" "frontend_website" {
+    bucket = aws_s3_bucket.frontend.id
+
+    index_document {
+        suffix = "index.html"
+    }
+}
